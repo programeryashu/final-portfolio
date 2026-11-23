@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float } from '@react-three/drei'
+import { Float } from './sceneKit'
 import * as THREE from 'three'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSceneTheme } from '../../lib/sceneTheme'

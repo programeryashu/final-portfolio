@@ -1,16 +1,16 @@
 import { useMemo, useRef, useState, useCallback } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Billboard, Text } from '@react-three/drei'
 import * as THREE from 'three'
+import { Billboard, Label } from './sceneKit'
 import { skillCategories, type SkillItem } from '../../data/skills'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSceneTheme, type ScenePalette } from '../../lib/sceneTheme'
 
 /**
  * TechConstellation — the toolbox as a star chart. Each category is a
- * bright core orbited by its skill nodes (name labels via drei Text,
- * no font files to host). Hovering a node dims the rest and reports
- * the skill up to the React side for the detail panel.
+ * bright core orbited by its skill nodes (name labels are canvas
+ * textures — no font files to host). Hovering a node dims the rest
+ * and reports the skill up to the React side for the detail panel.
  */
 
 
@@ -75,9 +75,7 @@ function Constellation({ onHover, reduced, pal }: { onHover: (s: SkillItem | nul
             </mesh>
             <pointLight color={pal.peach} intensity={0.6} distance={2.6} />
             <Billboard position={[0, 0.42, 0]}>
-              <Text fontSize={0.14} color={pal.peach} anchorX="center" letterSpacing={0.06}>
-                {cat.label}
-              </Text>
+              <Label text={cat.label} size={0.19} color={pal.peach} tracking={0.06} />
             </Billboard>
           </group>
         )
@@ -143,9 +141,7 @@ function SkillNode({
         <meshBasicMaterial color={dimmed ? pal.dim : pal.peach} transparent opacity={dimmed ? 0.4 : 1} />
       </mesh>
       <Billboard position={[0, 0.13, 0]}>
-        <Text fontSize={0.11} color={dimmed ? pal.dim : pal.ink} anchorX="center">
-          {node.name}
-        </Text>
+        <Label text={node.name} size={0.15} color={dimmed ? pal.dim : pal.ink} />
       </Billboard>
       {/* generous invisible hit area */}
       <mesh visible={false}>
