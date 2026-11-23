@@ -40,8 +40,11 @@ export function Certifications() {
                 </header>
 
                 <div className="certification__media">
-                  {c.image && <img src={c.image} alt={c.title} loading="lazy" decoding="async" />}
-                  <span className="certification__fallback">{c.title}</span>
+                  {c.image ? (
+                    <img src={c.image} alt={c.title} loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="certification__fallback">{c.title}</span>
+                  )}
                 </div>
 
                 <h3 className="certification__title">{c.title}</h3>

@@ -28,6 +28,7 @@
 
   --font-ui: 'Poppins', system-ui, sans-serif;
   --font-editorial: 'Lora', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --section-pad: clamp(5rem, 14vh, 10rem);
@@ -67,6 +68,10 @@
 
 html {
   scroll-behavior: smooth;
+  /* iOS inflates text in landscape unless this is set — the layout is
+     already fluid, so it never needs the help */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html.lenis,
@@ -106,6 +111,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  /* long emails, URLs and refs wrap instead of widening the page */
+  overflow-wrap: break-word;
 }
 
 ::selection {
