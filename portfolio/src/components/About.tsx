@@ -5,11 +5,12 @@ import { lazy, Suspense } from 'react'
 
 const Workspace = lazy(() => import('./three/Workspace'))
 
-/**
- * About: conversational intro beside the 3D developer workspace.
- * On low-tier devices the 3D is replaced by a CSS terminal card so
- * the section never feels empty, just cheaper.
+/** 
+ * About: conversational intro beside the 3D developer workspace. 
+ * On low-tier devices the 3D is replaced by a CSS terminal card so 
+ * the section never feels empty, just cheaper. 
  */
+
 export function About({ tier }: { tier: 'high' | 'low' }) {
   const show3d = tier === 'high'
 
@@ -29,28 +30,25 @@ export function About({ tier }: { tier: 'high' | 'low' }) {
 
           <Reveal delay={140}>
             <p className="about__para">
-              I'm Yash — an AI &amp; ML student who likes turning <em className="note">"what if?"</em> ideas into things
-              that actually work. I experiment with artificial intelligence, computer vision, web
-              development, automation — whatever's interesting this week.
+              I'm Yash — an AI & ML student who likes turning <em className="note">"what if?"</em> ideas into things that actually work. I experiment with artificial intelligence, computer vision, web development, automation — whatever's interesting this week.
             </p>
           </Reveal>
           <Reveal delay={200}>
             <p className="about__para">
-              Some projects start as serious ideas. Others start because I simply wanted to know if I
-              could build them. That second category usually teaches me more.
+              Some projects start as serious ideas. Others start because I simply wanted to know if I could build them. That second category usually teaches me more.
             </p>
           </Reveal>
           <Reveal delay={260}>
             <p className="about__para">
-              Experimenting, breaking things, fixing them, learning something new on the way — that
-              loop is the part of technology I enjoy most.
+              Experimenting, breaking things, fixing them, learning something new on the way — that loop is the part of technology I enjoy most.
             </p>
           </Reveal>
 
           <Reveal delay={320}>
             <div className="about__meta">
-              <p className="note note--accent">currently building → AI agents &amp; vision experiments</p>
+              <p className="note note--accent">currently building → AI agents & vision experiments</p>
               <p className="note">{site.positioning}</p>
+              <p className="note note--accent"><strong>Tech Lead</strong> — AWS Student Builder Group, DPG College, Gurugram</p>
             </div>
           </Reveal>
 
@@ -100,7 +98,7 @@ function FallbackTerminal() {
         <p><span className="term__prompt">$</span> whoami</p>
         <p className="term__out">ai-ml-student — builder — experimenter</p>
         <p><span className="term__prompt">$</span> ls ./current-focus</p>
-        <p className="term__out">computer-vision  llm-agents  web</p>
+        <p className="term__out">computer-vision llm-agents web</p>
         <p><span className="term__prompt">$</span> status --now</p>
         <p className="term__out term__out--accent">experimenting…</p>
         <span className="term__caret" />

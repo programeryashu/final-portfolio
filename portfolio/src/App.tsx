@@ -5,6 +5,7 @@ import { Footer } from './components/Footer'
 import { CustomCursor } from './components/CustomCursor'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
+import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
 import { Hackathons } from './components/Hackathons'
@@ -29,20 +30,17 @@ export default function App() {
   const showHeroScene = tier === 'high'
 
   return (
-    <>
+    < >
       <CustomCursor />
       <Navbar />
 
       <main>
         <Hero>
-          {showHeroScene && (
-            <Suspense fallback={null}>
-              <HeroScene tier={tier} />
-            </Suspense>
-          )}
+          {showHeroScene && ( <Suspense fallback={null}> <HeroScene tier={tier} /> </Suspense> )}
         </Hero>
 
         <About tier={tier} />
+        <Experience />
         <Projects />
         <Skills />
         <Hackathons />
@@ -53,6 +51,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </>
+    </ >
   )
 }

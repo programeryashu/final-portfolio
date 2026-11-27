@@ -120,10 +120,6 @@
   color: var(--peach);
 }
 
-.term__ok {
-  color: var(--peach);
-}
-
 .term__links {
   list-style: none;
   padding: 0;
@@ -1236,17 +1232,17 @@
   color: var(--ink-dim);
 }
 
-.certification__kind--participation {
+.certification--participation {
   border-color: var(--peach-dim);
   color: var(--peach);
 }
 
-.certification__kind--letter-of-appreciation {
+.certification--letter-of-appreciation {
   border-color: var(--ink-faint);
   color: var(--ink-dim);
 }
 
-.certification__kind--completion {
+.certification--completion {
   border-color: var(--peach-dim);
   color: var(--peach-dim);
 }
@@ -1461,6 +1457,7 @@
    responsive
    ================================================================== */
 
+/* experience section responsive */
 @media (max-width: 1080px) {
   .skills__grid {
     grid-template-columns: repeat(2, 1fr);

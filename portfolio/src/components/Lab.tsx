@@ -1,15 +1,17 @@
 import { Reveal } from './Reveal'
-import { labExperiments, site } from '../data/site'
+import { achievements } from '../data/achievements'
+import { site } from '../data/site'
 import { lazy, Suspense } from 'react'
 
 const LabScene = lazy(() => import('./three/LabScene'))
 
-/**
+/** 
  * YASH'S LAB — experiments, strange ideas and things currently being
  * figured out. Status labels (EXPERIMENTING / BUILDING / LEARNING)
  * instead of fake completion. A sparse 3D scene hums in the
  * background on capable devices.
  */
+
 export function Lab({ tier }: { tier: 'high' | 'low' }) {
   return (
     <section id="lab" className="section lab" aria-label="Yash's lab — experiments">
@@ -29,11 +31,13 @@ export function Lab({ tier }: { tier: 'high' | 'low' }) {
           </h2>
         </Reveal>
         <Reveal delay={140}>
-          <p className="projects__sub note">Experiments, strange ideas and things I'm currently figuring out.</p>
+          <p className="projects__sub note">
+            Experiments, strange ideas and things I'm currently figuring out.
+          </p>
         </Reveal>
 
         <div className="lab__grid">
-          {labExperiments.map((exp, i) => (
+          {achievements.map((exp, i) => (
             <Reveal key={exp.id} delay={i * 70}>
               <article className="lab-card">
                 <div className="lab-card__head">
@@ -47,7 +51,7 @@ export function Lab({ tier }: { tier: 'high' | 'low' }) {
                 </div>
                 <h3 className="lab-card__title">{exp.title}</h3>
                 <p className="lab-card__detail">{exp.detail}</p>
-                {exp.note && <p className="note note--accent">↳ {exp.note}</p>}
+                {exp.detail && <p className="note note--accent">↳ {exp.detail}</p>}
               </article>
             </Reveal>
           ))}
